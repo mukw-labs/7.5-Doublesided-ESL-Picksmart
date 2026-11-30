@@ -28,6 +28,29 @@ This unit has been successfully reflashed with **ATC_BLE_OEPL** and both 7.5-inc
 | Firmware tested | `ATC_BLE_OEPL` v136 (25 November 2026 build) |
 | Battery charger | `LP28021A` (board identification) |
 
+## PCB layout and connector reference
+
+![Simplified Picksmart PCB layout with annotated connectors and components](assets/picksmart_pcb_layout.svg)
+
+*Component location guide for PCB revision `PK_TL_ESL_V5.2_7.5inch`, viewed from the component side with USB-C on the right. Based on the original photograph rotated 90° anticlockwise. Copper traces are intentionally omitted; this is not a schematic or a PCB routing diagram.*
+
+| Connector / component | Location in diagram | Reference |
+|---|---|---|
+| 4-pin UART debug header | Upper header on left edge | [UART pinout and logging](#four-pin-uart-debug-header) |
+| 5-pin SWS programming header | Below UART header on left edge | [SWS pinout and flashing](#programming-header) |
+| 4-pin FPC | Below SWS header on left edge | Unknown function |
+| Upper display FPC | Upper centre | [24-pin display signal mapping](#confirmed-dual-panel-wiring) |
+| Lower display FPC | Lower centre | [24-pin display signal mapping](#confirmed-dual-panel-wiring) |
+| 4-pin charger header | Right side, above battery connector | Traces to charging IC; individual pins not mapped |
+| Battery connector | Right side, above USB-C | Battery power |
+| USB-C | Right edge | Charging |
+| Two buttons and charging LEDs | Lower left | [Buttons and charging LEDs](#buttons-and-charging-leds) |
+| Empty 8-pin IC footprint | Below display connectors, adjacent to battery | Unpopulated; function unknown |
+
+The square pads identify pin 1 on the UART and SWS headers. They face each other in this orientation. The physical upper/lower display connectors have not yet been assigned to the electrically identified Display A/B labels; the individual button and LED positions have not been assigned either.
+
+[View the editable SVG diagram](assets/picksmart_pcb_layout.svg).
+
 ## Display behaviour
 
 The device contains two separate **GDEY075Z08** E-Ink panels:
