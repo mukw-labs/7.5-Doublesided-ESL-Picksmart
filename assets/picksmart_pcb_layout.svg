@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-215 95 1815 990" width="1815" height="990">
+<defs><style>
+.title{font:700 30px Arial,sans-serif;fill:#132b3b}.sub{font:16px Arial,sans-serif;fill:#52616c}.lab{font:700 17px Arial,sans-serif;fill:#18384c}.small{font:14px Arial,sans-serif;fill:#52616c}.lead{fill:none;stroke:#456b83;stroke-width:2;stroke-linejoin:round}.dot{fill:#456b83;stroke:white;stroke-width:1.5}.pad{fill:#d9b96b;stroke:#f1dca5;stroke-width:1.6}.hole{fill:#e6dfcf;stroke:#b0a28c;stroke-width:2}.chip{fill:#303b40;stroke:#19252a;stroke-width:2}.box{fill:#fff;stroke:#bdcdd5;stroke-width:1.3}.inside{font:700 19px Arial,sans-serif;fill:#fff}.micro{font:13px Arial,sans-serif;fill:#d3e7dc}
+</style></defs>
+<rect x="-215" y="95" width="1815" height="990" fill="#f5f7f8"/>
+<text x="-180" y="140" class="title">Picksmart 7.5-inch double-sided ESL</text><text x="-180" y="167" class="sub">PCB component location guide · original photograph rotated 90° anticlockwise · no copper traces shown</text>
+<!-- enclosure and visible board silhouette; hidden area under battery is not reconstructed -->
+<rect x="-19" y="218" width="1398" height="735" rx="24" fill="#e6e4dd" stroke="#c5c7c1" stroke-width="3"/>
+<path d="M0 309 L510 302 L512 345 Q513 410 566 411 Q618 410 619 353 L619 302 L1193 302 L1198 395 L1280 395 Q1308 397 1308 419 L1308 520 L1341 525 L1341 651 L1319 659 L1319 729 Q1319 750 1290 750 L1211 750 L1211 833 L1154 842 L630 872 L628 824 Q624 762 573 762 Q519 762 518 823 L518 875 L4 886 Z" fill="#22664d" stroke="#174b39" stroke-width="2"/>
+<circle cx="488" cy="320" r="10" class="hole"/><circle cx="496" cy="858" r="10" class="hole"/><circle cx="20" cy="399" r="10" class="hole"/><circle cx="566" cy="353" r="25" class="hole"/><circle cx="575" cy="816" r="25" class="hole"/>
+<!-- left edge header groups: 4 above 5; square pad pin 1 at their junction -->
+<rect x="1" y="416" width="25" height="96" fill="none" stroke="#d1e2d6" stroke-width="1.5"/>
+<g class="pad"><circle cx="13" cy="429" r="7"/><circle cx="13" cy="453" r="7"/><circle cx="13" cy="477" r="7"/><rect x="6" y="493" width="14" height="14" rx="1"/></g>
+<rect x="1" y="515" width="25" height="118" fill="none" stroke="#d1e2d6" stroke-width="1.5"/>
+<g class="pad"><rect x="6" y="518" width="14" height="14" rx="1"/><circle cx="13" cy="548" r="7"/><circle cx="13" cy="572" r="7"/><circle cx="13" cy="596" r="7"/><circle cx="13" cy="620" r="7"/></g>
+<rect x="18" y="645" width="37" height="39" rx="4" fill="#e6d9ba" stroke="#9e9478"/><rect x="18" y="650" width="12" height="29" fill="#414b48"/>
+<!-- known MCU, crystal, flash -->
+<rect x="82" y="481" width="53" height="53" rx="3" class="chip"/><circle cx="89" cy="488" r="3" fill="#9da8a9"/>
+<rect x="35" y="435" width="37" height="26" rx="4" fill="#c7c6bc" stroke="#9c9f97"/>
+<rect x="126" y="597" width="49" height="40" rx="3" class="chip"/>
+<g fill="#c6c7bc"><rect x="130" y="588" width="6" height="9"/><rect x="142" y="588" width="6" height="9"/><rect x="154" y="588" width="6" height="9"/><rect x="166" y="588" width="6" height="9"/><rect x="130" y="637" width="6" height="9"/><rect x="142" y="637" width="6" height="9"/><rect x="154" y="637" width="6" height="9"/><rect x="166" y="637" width="6" height="9"/></g>
+<!-- two actual power inductors -->
+<g><rect x="332" y="448" width="48" height="44" rx="4" fill="#a4aaa5" stroke="#d3d6cf" stroke-width="3"/><text x="356" y="477" text-anchor="middle" font-family="Arial" font-size="15" fill="#343c3b">100</text><rect x="335" y="756" width="48" height="46" rx="4" fill="#a4aaa5" stroke="#d3d6cf" stroke-width="3"/><text x="359" y="785" text-anchor="middle" font-family="Arial" font-size="15" fill="#343c3b">100</text></g>
+<!-- pair of buttons with adjacent LED locations -->
+<g><rect x="132" y="810" width="47" height="30" rx="4" fill="#e6dfcd" stroke="#a8a18d"/><ellipse cx="154" cy="825" rx="15" ry="11" fill="#d8b46b"/><rect x="132" y="851" width="47" height="30" rx="4" fill="#e6dfcd" stroke="#a8a18d"/><ellipse cx="154" cy="866" rx="15" ry="11" fill="#d8b46b"/><rect x="187" y="815" width="10" height="17" rx="2" fill="#e8e3cd"/><rect x="187" y="856" width="10" height="17" rx="2" fill="#e8e3cd"/></g>
+<!-- display connectors and central opening -->
+<rect x="432" y="549" width="273" height="77" rx="3" fill="#d8d6cb" stroke="#b5b3a8" stroke-width="2"/>
+<path d="M499 518 H624 V566 H643 V645 H514 V604 H494 Z" fill="#c18c37" opacity=".85"/>
+<g><rect x="475" y="475" width="170" height="48" rx="4" fill="#e9e1cb" stroke="#9e987f" stroke-width="2"/><rect x="486" y="506" width="148" height="16" rx="2" fill="#333e3d"/><rect x="498" y="647" width="171" height="49" rx="4" fill="#e9e1cb" stroke="#9e987f" stroke-width="2"/><rect x="509" y="647" width="149" height="16" rx="2" fill="#333e3d"/></g>
+<!-- vacant IC, eight pads -->
+<rect x="651" y="810" width="39" height="47" fill="none" stroke="#d6e3d8" stroke-width="1.5"/>
+<g fill="#d9b96b"><rect x="640" y="811" width="10" height="5"/><rect x="640" y="824" width="10" height="5"/><rect x="640" y="837" width="10" height="5"/><rect x="640" y="850" width="10" height="5"/><rect x="690" y="811" width="10" height="5"/><rect x="690" y="824" width="10" height="5"/><rect x="690" y="837" width="10" height="5"/><rect x="690" y="850" width="10" height="5"/></g>
+<!-- battery and actual charger end -->
+<path d="M688 282 L1139 269 L1183 871 L721 904 Z" fill="#343b40" stroke="#232b2e" stroke-width="3"/>
+<text x="935" y="582" class="inside" text-anchor="middle">Battery</text><text x="935" y="606" class="micro" text-anchor="middle">PCB obscured underneath</text>
+<rect x="1167" y="323" width="25" height="93" fill="none" stroke="#d1e2d6"/><g class="pad"><rect x="1173" y="330" width="13" height="13"/><circle cx="1179.5" cy="359" r="6.5"/><circle cx="1179.5" cy="382" r="6.5"/><circle cx="1179.5" cy="405" r="6.5"/></g>
+<rect x="1242" y="402" width="59" height="84" rx="6" fill="#e8dfc4" stroke="#a49b82" stroke-width="2"/><rect x="1245" y="424" width="27" height="37" rx="3" fill="#b6b09e"/>
+<path d="M695 279 C540 288 545 215 620 203 C805 171 995 300 1115 320 C1175 340 1200 426 1253 432" fill="none" stroke="#9c383a" stroke-width="7" stroke-linecap="round"/>
+<path d="M698 292 C552 301 550 237 624 216 C805 194 990 311 1113 334 C1173 357 1201 442 1253 449" fill="none" stroke="#343b40" stroke-width="7" stroke-linecap="round"/>
+<rect x="1220" y="548" width="35" height="38" rx="3" class="chip"/>
+<rect x="1286" y="529" width="67" height="83" rx="6" fill="#aeb7bb" stroke="#737f85" stroke-width="2"/><rect x="1343" y="540" width="9" height="60" rx="3" fill="#3b4449"/>
+<!-- leader lines and boxes -->
+<g class="lead"><path d="M-30 402 H-12 V467 H13"/><path d="M-30 540 H-12 V575 H13"/><path d="M-30 680 H-8 V666 H35"/><path d="M108 481 V245 H198 V215"/><path d="M151 597 V564 H238 V245 H362 V215"/><path d="M560 475 V250 H538 V215"/><path d="M583 696 V720 H530 V975"/><path d="M155 881 V908 H70 V975"/><path d="M192 866 V931 H255 V975"/><path d="M671 857 V935 H722 V975"/><path d="M1179 323 V265 H1266 V215"/><path d="M1301 445 H1375 V349 H1400"/><path d="M1353 570 H1400"/><path d="M1255 567 H1378 V728 H1400"/></g>
+<g class="dot"><circle cx="13" cy="467" r="4"/><circle cx="13" cy="575" r="4"/><circle cx="35" cy="666" r="4"/><circle cx="108" cy="481" r="4"/><circle cx="151" cy="597" r="4"/><circle cx="560" cy="475" r="4"/><circle cx="583" cy="696" r="4"/><circle cx="155" cy="881" r="4"/><circle cx="192" cy="866" r="4"/><circle cx="671" cy="857" r="4"/><circle cx="1179" cy="323" r="4"/><circle cx="1301" cy="445" r="4"/><circle cx="1353" cy="570" r="4"/><circle cx="1255" cy="567" r="4"/></g>
+<g class="box"><rect x="-202" y="369" width="172" height="64" rx="6"/><rect x="-202" y="508" width="172" height="65" rx="6"/><rect x="-202" y="649" width="172" height="64" rx="6"/><rect x="82" y="179" width="232" height="36" rx="6"/><rect x="325" y="179" width="181" height="36" rx="6"/><rect x="517" y="179" width="202" height="36" rx="6"/><rect x="1153" y="178" width="226" height="37" rx="6"/><rect x="1400" y="319" width="184" height="60" rx="6"/><rect x="1400" y="544" width="184" height="53" rx="6"/><rect x="1400" y="697" width="184" height="62" rx="6"/><rect x="-17" y="975" width="174" height="61" rx="6"/><rect x="168" y="975" width="185" height="61" rx="6"/><rect x="400" y="975" width="260" height="61" rx="6"/><rect x="671" y="975" width="212" height="61" rx="6"/></g>
+<g class="lab" text-anchor="middle"><text x="-116" y="395">4-pin UART</text><text x="-116" y="534">5-pin SWS</text><text x="-116" y="675">4-pin FPC</text><text x="198" y="202">TLSR8250 MCU</text><text x="415" y="202">FM25Q16A flash</text><text x="618" y="202">Upper display FPC</text><text x="1266" y="202">4-pin charger header</text><text x="1492" y="344">Battery connector</text><text x="1492" y="568">USB-C</text><text x="1492" y="722">Charging IC</text><text x="70" y="999">Two buttons</text><text x="260" y="999">Charging LEDs</text><text x="530" y="999">Lower display FPC</text><text x="777" y="999">Empty 8-pin IC</text></g>
+<g class="small" text-anchor="middle"><text x="-116" y="416">Debug / logging</text><text x="-116" y="555">Programming</text><text x="-116" y="696">Unknown function</text><text x="1492" y="364">Power connection</text><text x="1492" y="587">Charging port</text><text x="1492" y="744">LP28021A area</text><text x="70" y="1020">Reset / PA1</text><text x="260" y="1020">Charger-controlled</text><text x="530" y="1020">24-pin connector</text><text x="777" y="1020">Not populated</text></g>
+<text x="-180" y="1063" class="small">Component positions approximate; only major visible parts shown. Display A/B connector position and individual button/LED positions are not yet assigned.</text>
+</svg>
