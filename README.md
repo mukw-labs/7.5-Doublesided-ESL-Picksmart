@@ -141,6 +141,51 @@ Pin 3  GPIO     -> Not connected
 >
 > If the board is already powered from its battery, avoid connecting a second power source unless you know the supplies can safely be tied together.
 
+## Four-pin UART debug header
+
+The four-pin through-hole header adjacent to the five-pin SWS programming header, near the TLSR8250, can be used to capture ATC firmware serial debug output. It is **not** the four-pin header near USB-C, which traces to the charging IC.
+
+In the same orientation used for the five-pin programming header above, the UART header is above it and has its **square pad at the bottom**. Number from the square pad (pin 1):
+
+```text
+TOP (away from SWS header)
+
+4  ●  GND
+3  ●  PA0 (EPD ENABLE; leave disconnected)
+2  ●  PB1 (UART TX)
+1  ■  VCC
+
+BOTTOM (towards SWS header)
+```
+
+| Header pin | Signal | MCU connection | Notes |
+|---|---|---|---|
+| 1 (square) | VCC | Power rail | Leave disconnected when using battery power |
+| 2 | UART TX | PB1 (TLSR8250 pin 6, `0x0102`) | Connect to USB-UART adapter RX; logging verified |
+| 3 | EPD ENABLE | PA0 (TLSR8250 pin 3, `0x0001`) | Alternate UART RX function is not used here; leave disconnected |
+| 4 | GND | Ground | Connect to USB-UART adapter GND |
+
+### UART logging
+
+In the ATC uploader, set **UART TX Pin** to `PB1 (0x0102)` in the hardware configuration and save/apply it. Use a 3.3 V logic-level USB-UART adapter. For logging with the display powered by its own battery, only two connections are required:
+
+```text
+Picksmart UART header         USB-UART adapter
+Pin 2 (PB1 / TX)          ->  RX
+Pin 4 (GND)               ->  GND
+```
+
+Leave adapter TX, VCC, RTS and DTR disconnected. Do not drive PA0: it controls the display enable signal. This is a receive-only logging connection, not the SWS flashing connection.
+
+Serial settings tested successfully: **1,000,000 baud, 8N1, no hardware or software flow control**. On Linux, adjust the serial device path if necessary:
+
+```bash
+sudo stty -F /dev/ttyACM0 1000000 raw -echo cs8 -parenb -cstopb -crtscts -ixon -ixoff -hupcl
+sudo cat /dev/ttyACM0 | tee picksmart-uart.log
+```
+
+UART output was verified with the earlier ATC firmware; the pin assignment is also present in the v136 configuration. Bidirectional UART communication has not been tested.
+
 ## ATC_BLE_OEPL hardware configuration
 
 The following configuration has been used successfully with this device.
@@ -294,6 +339,7 @@ and uses the **UC8179** controller family.
 - Both screens update successfully.
 - Both screens currently duplicate the same image.
 - Five-pin programming header mapping documented above.
+- Four-pin UART debug header mapped; PB1 serial logging verified at 1 Mbaud.
 - Separate CS and BUSY lines confirmed for both panels.
 - Independent panel test-screen refresh confirmed with ATC v136.
 - User button is PA1, active high; other button restarts the device.
