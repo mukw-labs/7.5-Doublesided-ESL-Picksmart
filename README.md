@@ -9,7 +9,7 @@ This unit has been successfully reflashed with **ATC_BLE_OEPL** and both 7.5-inc
 >
 > The hardware is physically dual-display, with one 7.5-inch panel on each side, but the current ATC_BLE_OEPL configuration drives them as duplicated displays. Independent images on the two panels have **not yet been implemented**.
 >
-> The hardware appears capable of separate panel control, so independent front/back images may be possible with firmware changes.
+> Separate chip-select and BUSY connections have now been confirmed by continuity testing. Each panel can be refreshed independently using ATC's **Test Config** command; normal image uploads still update both panels. Independent image delivery is not yet solved.
 
 ## Hardware
 
@@ -25,7 +25,8 @@ This unit has been successfully reflashed with **ATC_BLE_OEPL** and both 7.5-inc
 | Display type | 3-colour E-Ink |
 | Wireless | Bluetooth Low Energy / 2.4 GHz |
 | External flash | `FM25Q16A` 16-Mbit SPI NOR flash |
-| Firmware tested | `ATC_BLE_OEPL` |
+| Firmware tested | `ATC_BLE_OEPL` v136 (25 November 2026 build) |
+| Battery charger | `LP28021A` (board identification) |
 
 ## Display behaviour
 
@@ -46,7 +47,48 @@ This is therefore currently treated as:
        └── Rear  GDEY075Z08
 ```
 
-rather than two independently addressable displays.
+This describes the current normal image-upload behaviour, not a hardware limitation.
+
+### Confirmed dual-panel wiring
+
+Both panels share the SPI clock, MOSI, D/C and reset signals. Each has its own chip-select and BUSY signal.
+
+| Signal | Display FPC pin | Display A | Display B |
+|---|---:|---|---|
+| BUSY | 9 | `PC0 (0x0201)` | `PD4 (0x0310)` |
+| RESET | 10 | `PB5 (0x0120)` | Shared |
+| D/C | 11 | `PC1 (0x0202)` | Shared |
+| CS | 12 | `PD2 (0x0304)` | `PC4 (0x0210)` |
+| CLK | 13 | `PD7 (0x0380)` | Shared |
+| MOSI | 14 | `PB7 (0x0180)` | Shared |
+
+The CS and BUSY mappings were confirmed by continuity testing on the actual PCB. Display A/B are test labels, not a fixed front/rear orientation.
+
+| Dedicated signal | TLSR8250 QFN-32 physical pin |
+|---|---:|
+| Display A CS (PD2) | 31 |
+| Display A BUSY (PC0) | 20 |
+| Display B CS (PC4) | 24 |
+| Display B BUSY (PD4) | 1 |
+
+### Independent refresh testing
+
+Tested with ATC_BLE_OEPL v136 (25 November 2026):
+
+| ATC field | Both panels | Display A only | Display B only |
+|---|---|---|---|
+| CS | PD2 | PD2 | PC4 |
+| CSs | PC4 | None | None |
+| BUSY | PC0 | PC0 | PD4 |
+| BUSYs | PD4 | None | None |
+
+- Using **Test Config** (`000F`) with either single-panel profile refreshes only the selected panel with the firmware's test screen.
+- The temporary Display A profile remains visible in BLE configuration readback (`0011`) after disconnect/reconnect and normal image upload.
+- Normal Home Assistant / OpenEPaperLink image uploads still refresh both panels, including after manually driving PC4 high before the upload.
+- Saving configuration causes a reboot and a startup screen. Temporary configuration switching also draws a test screen.
+- Independent normal image uploads remain unresolved; no PCB modification was necessary for the independent test-screen refreshes.
+
+The experimental Home Assistant test integration is maintained separately at https://github.com/mukw-labs/picksmart-ha.
 
 ## Programming header
 
@@ -78,7 +120,7 @@ BOTTOM
 |---|---|---|---|
 | 1 | VCC | Power rail | 3.3 V only |
 | 2 | RESETB | TLSR8250 pin 25 | Active-low reset |
-| 3 | GPIO / test | TLSR8250 pin 1 | Not required for normal flashing |
+| 3 | PD4 / BUSY2 | TLSR8250 pin 1 | Also connects to Display B BUSY (FPC pin 9); leave disconnected during flashing |
 | 4 | SWS | TLSR8250 pin 5 | Telink single-wire programming |
 | 5 | GND | Ground | Common ground |
 
@@ -119,6 +161,7 @@ The following configuration has been used successfully with this device.
 | Invert W/H Display | Off |
 | Invert Black | Off |
 | Invert 2nd Colour | Off |
+| GUI Rotation (v136) | `0` |
 
 ### EPD pinout
 
@@ -129,7 +172,7 @@ The following configuration has been used successfully with this device.
 | BUSY | `PC0 (0x0201)` |
 | BUSYs | `PD4 (0x0310)` |
 | CS | `PD2 (0x0304)` |
-| CSs | `None (0x0000)` |
+| CSs | `PC4 (0x0210)` |
 | CLK | `PD7 (0x0380)` |
 | MOSI | `PB7 (0x0180)` |
 | ENABLE | `PA0 (0x0001)` |
@@ -150,11 +193,33 @@ The following configuration has been used successfully with this device.
 | Function | Setting |
 |---|---|
 | ADC Pin | `PB0 (0x0101)` |
-| UART TX Pin | `None (0x0000)` |
+| UART TX Pin | `PB1 (0x0102)` for UART logging (optional) |
+| LED Pinout | Disabled (charging LEDs are not MCU-controlled) |
+| NFC Pinout | Disabled (hardware not confirmed) |
 
 ### Configuration screenshot
 
+Historical screenshot: predates the confirmed secondary CS mapping and UART logging configuration. Use the updated tables above for v136.
+
 ![ATC_BLE_OEPL hardware configuration](assets/atc_ble_oepl_hardware_config.png)
+
+## Buttons and charging LEDs
+
+The two buttons and two indicator LEDs are located together on the device.
+
+| Component | Connection / function | Verification |
+|---|---|---|
+| Button 1 | Reset; likely `RESETB` (MCU pin 25) | Pressing/holding the button restarts the device; direct continuity to RESETB not yet confirmed |
+| Button 2 | `PA1 (0x0002)`, active high | BLE GPIO diagnostics show PA1 low at rest and high when held |
+| LED 1 | Charging IC status output (CHRG function) | Red while charging; traced to charger IC, not an MCU GPIO |
+| LED 2 | Charging IC status output (likely STDBY / charge complete) | Traced to charger IC; charge-complete behaviour and colour not yet observed |
+
+> [!CAUTION]
+> Do not configure PA1 as an output or drive it low/high while testing the button. It is a physical input. Leave the ATC LED GPIO configuration disabled.
+
+The board's charging IC has been identified as LP28021A. Both LEDs trace to the charging circuit, so they are not available as normal Telink-controlled notification LEDs. The second LED's charge-complete function remains to be verified by observing a full charge.
+
+ATC v136 does not currently expose a user-button setting in the hardware configuration interface. Reporting PA1 button events over BLE/Home Assistant remains untested.
 
 ## Firmware / image uploader
 
@@ -229,15 +294,18 @@ and uses the **UC8179** controller family.
 - Both screens update successfully.
 - Both screens currently duplicate the same image.
 - Five-pin programming header mapping documented above.
+- Separate CS and BUSY lines confirmed for both panels.
+- Independent panel test-screen refresh confirmed with ATC v136.
+- User button is PA1, active high; other button restarts the device.
+- Both charging indicators are connected to the charging IC.
 
 ### Still to investigate
 
-- Independent front/rear image control.
-- Whether each panel has a separately controllable chip-select or enable path in hardware.
+- Independent front/rear normal image uploads without unwanted test/startup screens.
 - Original Picksmart factory firmware.
-- Full GPIO mapping for both panel interfaces.
 - Exact role of the external SPI flash.
-- Battery/charging/power-management IC identification.
+- Direct reset-button connection to RESETB and final charge-complete LED behaviour.
+- BLE user-button events and remaining power-management details.
 - Original Picksmart BLE protocol and configuration process.
 
 ## Product family
