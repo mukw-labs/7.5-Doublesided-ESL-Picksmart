@@ -229,9 +229,11 @@ The following configuration has been used successfully with this device.
 | Invert W/H Display | Off |
 | Invert Black | Off |
 | Invert 2nd Colour | Off |
-| GUI Rotation (v136) | `0` |
+| GUI Rotation (v136) | `180` (current orientation; adjust to suit installation) |
 
 ### EPD pinout
+
+EPD Pinout: enabled.
 
 | Function | ATC_BLE_OEPL setting |
 |---|---|
@@ -264,12 +266,15 @@ The following configuration has been used successfully with this device.
 | UART TX Pin | `PB1 (0x0102)` for UART logging (optional) |
 | LED Pinout | Disabled (charging LEDs are not MCU-controlled) |
 | NFC Pinout | Disabled (hardware not confirmed) |
+| External Flash Pinout | Disabled (external flash configuration not yet established) |
 
 ### Configuration screenshot
 
-Historical screenshot: predates the confirmed secondary CS mapping and UART logging configuration. Use the updated tables above for v136.
+Current ATC v136 configuration, transcribed from the screenshot supplied on 30 November 2026. This SVG is a settings reference rather than the original screenshot.
 
-![ATC_BLE_OEPL hardware configuration](assets/atc_ble_oepl_hardware_config.png)
+![Current ATC_BLE_OEPL v136 hardware configuration](assets/atc_ble_oepl_hardware_config_v136.svg)
+
+[Historical configuration screenshot](assets/atc_ble_oepl_hardware_config.png) (predates secondary CS and UART mapping).
 
 ## Buttons and charging LEDs
 
